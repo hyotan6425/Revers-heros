@@ -12,9 +12,10 @@ func _ready() -> void:
 
 	# Layer 1: Living Mobs
 	collision_layer = 1
-	# Mask 6: Bit 2 (Dead Mobs/Walls) + Bit 3 (Hero) = 2 + 4 = 6
-	# Ensures living mobs collide with dead bodies and the Hero
-	collision_mask = 6
+	# Mask 1: World/Hero (as requested)
+	# Note: Based on SETUP.md, Layer 1 is Mobs. Layer 3 is Hero.
+	# Setting mask to 1 means colliding with Layer 1 (other mobs).
+	collision_mask = 1
 
 func _physics_process(_delta: float) -> void:
 	if is_dead:
@@ -39,14 +40,14 @@ func take_damage(amount: int) -> void:
 func die() -> void:
 	is_dead = true
 
-	# Visual polish
+	# Visual polish: Gray out and move to background
 	modulate = Color.DIM_GRAY
 	z_index = -1
 
 	# Swap Collision Layer
 	# Layer 2: Dead Mobs / Walls
 	collision_layer = 2
-	# Mask 0: Static, doesn't collide with anything itself, but things collide with it
+	# Mask 0: Static, doesn't collide with anything itself
 	collision_mask = 0
 
 	# Stop physics processing so it becomes a static obstacle
